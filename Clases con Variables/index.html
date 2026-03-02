@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Inventario Aleatorio</title>
+  <style>
+    /* Body y fondo */
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #1abc9c, #16a085);
+    }
+
+    /* Tarjeta principal */
+    .card {
+      background: #fdfdfd;
+      padding: 35px 25px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 360px;
+      transition: transform 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    h1 {
+      color: #2c3e50;
+      font-size: 1.8rem;
+      margin-bottom: 25px;
+      letter-spacing: 1px;
+    }
+
+    /* Botón */
+    button {
+      background: #2980b9;
+      color: white;
+      border: none;
+      padding: 14px 0;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1rem;
+      width: 100%;
+      transition: 0.3s;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    button:hover {
+      background: #2471a3;
+      transform: scale(1.03);
+    }
+
+    /* Display del producto */
+    #display {
+      margin-top: 25px;
+      padding: 18px;
+      background: #ecf0f1;
+      border-radius: 12px;
+      border-left: 6px solid #2980b9;
+      min-height: 60px;
+      color: #2c3e50;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s, border-left 0.3s;
+    }
+    #display.active {
+      background: #d0e6f7;
+      border-left-color: #1f618d;
+    }
+  </style>
+</head>
+<body>
+ <div class="card">
+  <h1>Mis Productos</h1>
+  <button id="btnMostrar">Mostrar Producto Aleatorio</button>
+  <div id="display">Haz clic para ver un producto</div>
+ </div>
+
+ <script src="clases.js"></script>
+ <script>
+   const display = document.getElementById('display');
+   document.getElementById('btnMostrar').addEventListener('click', () => {
+     const indiceAleatorio = Math.floor(Math.random() * inventario.length);
+     const productoSeleccionado = inventario[indiceAleatorio];
+     display.innerText = productoSeleccionado.mostrarDetalle();
+     display.classList.add('active');
+     setTimeout(() => display.classList.remove('active'), 700);
+   });
+ </script>
+</body>
+</html>
